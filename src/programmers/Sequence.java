@@ -27,6 +27,11 @@ elements	result
 problem 폴더 안에 그림을 첨부했다.
 */
 
+/*
+연속 부분 수열의 규칙을 시각적으로 분석한 이미지
+참고 경로: images/sequence-pattern.png
+*/
+
 class Sequence {
 
   public int solution(int[] elements) {
