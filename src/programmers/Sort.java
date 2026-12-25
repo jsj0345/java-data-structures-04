@@ -30,17 +30,42 @@ class Sort {
 
     while(!keySet.isEmpty()) {
 
-      int max = 0; // 최댓값을 다시 초기화 한 후 아래 for문에서 할당.
+      int max = 0; // 숫자를 배치할 때, 가장 앞에 있는 숫자를 의미함.
 
       for(int key : keySet) {
 
+        String a = String.valueOf(key);
+        String b = String.valueOf(max);
+
+        /*
+        두 숫자를 서로 다른 순서로 이어 붙인 후 문자열의 크기를 비교한다.
+        key를 앞에 배치했을 때 더 큰 수가 만들어진다면 max를 key로 변경한다.
+
+        예를 들어 key가 34이고 max가 3이라면,
+        343과 334를 비교하여 max를 34로 변경한다.
+        */
+
+        if ((a + b).compareTo(b + a) > 0) {
+          max = key; // 어차피 key에서 갖고 오는 숫자로 max를 판단하는 것이니 max = key;
+        }
+
       }
 
-      // 최댓값을 뽑아내고 나서 answer에 문자열로 잇기.
+      // 해당 숫자의 등장 횟수만큼 문자열에 추가
+      for (int i = 0; i < numberMap.get(max); i++) {
+        // 가장 앞에 있는 숫자를 뽑아내고 나서 answer에 문자열로 잇기.
+        answer = answer + max;
+      }
+
+      // 사용한 숫자 삭제
+      keySet.remove(max);
 
     }
 
-
+    // 모든 숫자가 0인 경우 처리
+    if (answer.charAt(0) == '0') {
+      return "0";
+    }
 
     return answer;
   }
@@ -86,6 +111,7 @@ class Sort {
 
   9 -> 92 -> 87 -> 748 -> 40 이런식으로.
 
+  큰수 문제 큰 숫자를 뽑아냈으면 그 숫자의 개수가 0이될때까지 배치시키는거 고려.
   */
 
   public static void main(String[] args) {
